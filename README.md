@@ -1,4 +1,4 @@
-# Hyperledger Fabric Quickstart (test-network)
+# Hyperledger Fabric Demo
 
 This guide shows how to bring up a local Hyperledger Fabric network and deploy the Asset Transfer (Basic) chaincode using the official test-network scripts.
 
@@ -73,6 +73,30 @@ cd ../../test-network
 ```
 
 This stops and removes the network containers and cleans up generated artifacts.
+
+## 6) Frontend (Next.js) – Run the UI
+
+Configure environment:
+
+```bash
+cd frontend
+cp ENV.EXAMPLE .env.local
+# Update FABRIC_ROOT in .env.local, for example:
+# FABRIC_ROOT=/home/<you>/Work/hyperledger-demo/hyperledger
+# Ensure FABRIC_CHANNEL=mychannel and FABRIC_CHAINCODE=basic
+```
+
+Install dependencies and start dev server:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the app:
+
+- UI: http://localhost:3000
+- Login on the home page, then go to /dashboard to manage assets
 
 ## Troubleshooting
 
